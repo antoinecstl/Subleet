@@ -1,13 +1,6 @@
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
-
-const SUBJECT_LABELS: Record<string, string> = {
-  web: 'Création de site web',
-  ia: 'Automatisation / IA',
-  strategie: 'Stratégie IA',
-  fihub: 'fi-hub',
-  autre: 'Autre',
-}
+import { CONTACT_SUBJECTS } from '@/lib/contact-subjects'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const MAX_LEN = { name: 120, email: 160, phone: 40, message: 4000 }
@@ -108,7 +101,7 @@ export async function POST(req: Request) {
     }
 
     const resend = new Resend(apiKey)
-    const subjectLabel = SUBJECT_LABELS[s] || 'Demande générale'
+    const subjectLabel = (Object.hasOwn(CONTACT_SUBJECTS, s) && CONTACT_SUBJECTS[s]) || 'Demande générale'
     const fromEmail = 'contactform@contact.subleet.com'
     const toEmail = 'subleet@outlook.com'
 
@@ -126,18 +119,18 @@ export async function POST(req: Request) {
       replyTo: e,
       subject: `[Subleet] ${subjectLabel} — ${n}`,
       html: `
-        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 32px; background: #f9f6f2; border-radius: 12px;">
-          <h2 style="color: #3d3028; margin-bottom: 8px;">Nouveau message via subleet.com</h2>
-          <p style="color: #8a6d3b; font-size: 14px; margin-bottom: 32px;">Sujet : <strong>${safe.subject}</strong></p>
+        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 32px; background: #eef3f7; border-radius: 12px;">
+          <h2 style="color: #0f1a24; margin-bottom: 8px;">Nouveau message via subleet.com</h2>
+          <p style="color: #46535f; font-size: 14px; margin-bottom: 32px;">Sujet : <strong>${safe.subject}</strong></p>
           <table style="width: 100%; border-collapse: collapse;">
-            <tr><td style="padding: 10px 0; color: #6b5344; font-size: 13px; width: 120px;">Nom</td><td style="padding: 10px 0; color: #3d3028; font-weight: 600;">${safe.name}</td></tr>
-            <tr><td style="padding: 10px 0; color: #6b5344; font-size: 13px;">Email</td><td style="padding: 10px 0;"><a href="mailto:${safe.email}" style="color: #f59e0b;">${safe.email}</a></td></tr>
-            <tr><td style="padding: 10px 0; color: #6b5344; font-size: 13px;">Téléphone</td><td style="padding: 10px 0; color: #3d3028; font-weight: 600;">${safe.phone}</td></tr>
+            <tr><td style="padding: 10px 0; color: #46535f; font-size: 13px; width: 120px;">Nom</td><td style="padding: 10px 0; color: #0f1a24; font-weight: 600;">${safe.name}</td></tr>
+            <tr><td style="padding: 10px 0; color: #46535f; font-size: 13px;">Email</td><td style="padding: 10px 0;"><a href="mailto:${safe.email}" style="color: #0f1a24;">${safe.email}</a></td></tr>
+            <tr><td style="padding: 10px 0; color: #46535f; font-size: 13px;">Téléphone</td><td style="padding: 10px 0; color: #0f1a24; font-weight: 600;">${safe.phone}</td></tr>
           </table>
-          <div style="margin-top: 24px; padding: 20px; background: #fff; border-radius: 8px; border-left: 4px solid #f59e0b;">
-            <p style="color: #3d3028; line-height: 1.7; margin: 0; white-space: pre-wrap;">${safe.message}</p>
+          <div style="margin-top: 24px; padding: 20px; background: #fff; border-radius: 8px; border-left: 4px solid #4db4f2;">
+            <p style="color: #0f1a24; line-height: 1.7; margin: 0; white-space: pre-wrap;">${safe.message}</p>
           </div>
-          <p style="margin-top: 24px; color: #a89080; font-size: 12px;">Vous pouvez répondre directement à cet email — la réponse ira à ${safe.email}.</p>
+          <p style="margin-top: 24px; color: #46535f; font-size: 12px;">Vous pouvez répondre directement à cet email — la réponse ira à ${safe.email}.</p>
         </div>
       `,
     })

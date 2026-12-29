@@ -38,12 +38,12 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'p',
         text:
-          'Un bon produit ne montre pas tout ce qu’il sait faire. Il hiérarchise. Il choisit l’action la plus importante, rend le chemin évident et laisse le reste au second plan. Cette contrainte force à trancher : à qui s’adresse le produit, quel problème traite-t-il, et quelle décision doit devenir plus simple ?',
+          'Un bon produit ne montre pas tout ce qu’il sait faire. Il hiérarchise. Il choisit l’action la plus importante, rend le chemin évident et laisse le reste au second plan. Cette contrainte force à trancher : à qui s’adresse le produit, quel problème traite-t-il, et quelle décision doit devenir plus simple ?',
       },
       {
         type: 'p',
         text:
-          'Cette clarté se voit dans l’interface, mais elle se prépare en amont : modèle de données, vocabulaire, navigation, états vides, messages d’erreur. Chaque détail peut soit rassurer l’utilisateur, soit lui demander un effort inutile.',
+          'Cette clarté se voit dans l’interface, mais elle se prépare en amont : modèle de données, vocabulaire, navigation, états vides, messages d’erreur. Chaque détail peut soit rassurer l’utilisateur, soit lui demander un effort inutile.',
       },
       {
         type: 'h2',
@@ -66,19 +66,19 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'p',
         text:
-          'Chez Subleet, nous privilégions cette approche : construire moins de surface au départ, mais construire une surface plus nette. C’est souvent ce qui permet d’aller plus vite sans accumuler une dette d’usage dès les premières versions.',
+          'Chez Subleet, nous privilégions cette approche : construire moins de surface au départ, mais construire une surface plus nette. C’est souvent ce qui permet d’aller plus vite sans accumuler une dette d’usage dès les premières versions.',
       },
     ],
   },
   {
     id: 2,
     slug: 'fi-hub-suivi-patrimonial',
-    title: 'fi-hub : remettre de l’ordre dans le suivi patrimonial',
-    cat: 'fi-hub',
+    title: 'Fi-Hub : remettre de l’ordre dans le suivi patrimonial',
+    cat: 'Fi-Hub',
     date: '12 avr. 2026',
     readTime: '4 min',
     excerpt:
-      'fi-hub part d’un besoin simple : suivre son patrimoine sans jongler entre des interfaces, des fichiers et des calculs manuels qui finissent par masquer l’essentiel.',
+      'Fi-Hub part d’un besoin simple : suivre son patrimoine sans jongler entre des interfaces, des fichiers et des calculs manuels qui finissent par masquer l’essentiel.',
     content: [
       {
         type: 'intro',
@@ -97,7 +97,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'p',
         text:
-          'fi-hub vise cette lecture plus directe : comptes, allocation, évolution, mouvements. L’objectif n’est pas d’ajouter du bruit, mais de rendre visible ce qui aide réellement à suivre et décider.',
+          'Fi-Hub vise cette lecture plus directe : comptes, allocation, évolution, mouvements. L’objectif n’est pas d’ajouter du bruit, mais de rendre visible ce qui aide réellement à suivre et décider.',
       },
       {
         type: 'h2',
@@ -119,7 +119,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'p',
         text:
-          'C’est la direction de fi-hub : une application sobre, lisible, construite pour consulter régulièrement son patrimoine sans avoir à reconstruire mentalement l’information à chaque visite.',
+          'C’est la direction de Fi-Hub : une application sobre, lisible, construite pour consulter régulièrement son patrimoine sans avoir à reconstruire mentalement l’information à chaque visite.',
       },
     ],
   },
@@ -136,7 +136,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'intro',
         text:
-          'L’IA et les automatisations donnent l’impression que tout peut être accéléré. En pratique, les meilleurs résultats viennent souvent de cas très simples : un transfert d’information, une qualification, une synthèse, un contrôle.',
+          'L’IA et les automatisations donnent l’impression que tout peut être accéléré. En pratique, les meilleurs résultats viennent souvent de cas très simples : un transfert d’information, une qualification, une synthèse, un contrôle.',
       },
       {
         type: 'h2',
@@ -145,7 +145,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'p',
         text:
-          'Avant de choisir un outil, il faut décrire le chemin actuel : qui reçoit quoi, qui décide, où l’information se perd, quelles erreurs reviennent souvent. Si ce travail n’est pas fait, l’automatisation risque de rendre le désordre plus rapide.',
+          'Avant de choisir un outil, il faut décrire le chemin actuel : qui reçoit quoi, qui décide, où l’information se perd, quelles erreurs reviennent souvent. Si ce travail n’est pas fait, l’automatisation risque de rendre le désordre plus rapide.',
       },
       {
         type: 'h2',
@@ -179,12 +179,12 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     id: 4,
     slug: 'rag-agents-evaluations-ia',
-    title: 'RAG, agents et évaluations : rendre l’IA exploitable',
+    title: 'RAG, agents et évaluations : rendre l’IA exploitable',
     cat: 'IA',
     date: '28 mars 2026',
     readTime: '7 min',
     excerpt:
-      'Passer d’une démo IA impressionnante à un système fiable demande plus qu’un bon prompt : récupération de contexte, appels outils, sorties structurées et évaluations doivent être pensés ensemble.',
+      'Passer d’une démo IA impressionnante à un système fiable demande plus qu’un bon prompt : récupération de contexte, appels outils, sorties structurées et évaluations doivent être pensés ensemble.',
     content: [
       {
         type: 'intro',
@@ -216,7 +216,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'p',
         text:
-          'Un agent utile n’est pas un modèle “plus autonome”. C’est une boucle qui choisit une action, appelle un outil, lit le résultat, puis décide si elle doit continuer ou s’arrêter. La qualité vient des garde-fous : permissions, limites d’itération, schémas de sortie, gestion des erreurs et journalisation.',
+          'Un agent utile n’est pas un modèle “plus autonome”. C’est une boucle qui choisit une action, appelle un outil, lit le résultat, puis décide si elle doit continuer ou s’arrêter. La qualité vient des garde-fous : permissions, limites d’itération, schémas de sortie, gestion des erreurs et journalisation.',
       },
       {
         type: 'p',
@@ -230,14 +230,14 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'p',
         text:
-          'Sans jeu d’évaluation, chaque changement de prompt, de modèle ou de retriever devient une décision au ressenti. Il faut des cas de test représentatifs : questions faciles, documents contradictoires, absence de réponse, formats attendus, contraintes métier.',
+          'Sans jeu d’évaluation, chaque changement de prompt, de modèle ou de retriever devient une décision au ressenti. Il faut des cas de test représentatifs : questions faciles, documents contradictoires, absence de réponse, formats attendus, contraintes métier.',
       },
       {
         type: 'ul',
         items: [
-          'Mesurer la récupération : le bon contexte est-il présent dans les passages fournis ?',
-          'Mesurer la réponse : est-elle exacte, complète et suffisamment sourcée ?',
-          'Mesurer le format : le JSON ou la sortie structurée respecte-t-il le schéma attendu ?',
+          'Mesurer la récupération : le bon contexte est-il présent dans les passages fournis ?',
+          'Mesurer la réponse : est-elle exacte, complète et suffisamment sourcée ?',
+          'Mesurer le format : le JSON ou la sortie structurée respecte-t-il le schéma attendu ?',
           'Mesurer le coût et la latence pour savoir si le système tient en usage réel.',
         ],
       },
