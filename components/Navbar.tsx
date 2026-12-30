@@ -12,7 +12,7 @@ const LINKS = [
 
 export default function Navbar() {
   const pathname = usePathname()
-  const onField = pathname === '/' || pathname === '/contact'
+  const onField = pathname === '/' || pathname === '/contact' || pathname.startsWith('/demo')
 
   return (
     <header className={onField ? 'header on-field' : 'header'}>

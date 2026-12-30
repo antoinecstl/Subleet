@@ -222,6 +222,51 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--field); out
 .trap { position: absolute; left: -10000px; width: 1px; height: 1px; }
 .form-error { padding: 12px 14px; border: 1.5px solid var(--error); border-radius: 6px; color: var(--error); font-size: 16px; }
 
+/* Démo : du bon de commande au devis */
+.demo-wrap { padding: 0 var(--edge) clamp(48px, 6vw, 88px); }
+.demo-wrap > .note { margin-top: 18px; color: var(--ink); }
+.page-head.field { padding-block: clamp(28px, 3.5vw, 48px); }
+.page-head.field h1 { max-width: 26ch; font-size: clamp(34px, 4.2vw, 56px); }
+.demo { display: grid; gap: 20px; }
+.demo h2 { font-size: clamp(23px, 2.2vw, 28px); line-height: 1.15; letter-spacing: -0.02em; }
+.demo-examples { display: flex; flex-wrap: wrap; gap: 10px; }
+.demo-examples button { min-height: 46px; padding: 9px 18px; border: 2px solid var(--ink); border-radius: var(--radius); background: none; font-size: 16px; font-weight: 600; cursor: pointer; }
+.demo-examples button:hover { background: #fff; }
+.demo-examples button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.demo-grid { display: grid; grid-template: 'mail quote' auto 'reply quote' 1fr / minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: start; }
+.demo-mail { grid-area: mail; }
+.demo-quote { grid-area: quote; }
+.demo-reply { grid-area: reply; }
+.demo .sheet { display: grid; gap: 20px; padding: clamp(18px, 2.4vw, 32px); }
+.demo-mail textarea { min-height: 372px; font-size: 16px; line-height: 1.5; }
+.demo-file { font-size: 16px; }
+p.demo-file { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 12px 14px; border: 1.5px solid #7f8c98; border-radius: 6px; overflow-wrap: anywhere; }
+.demo-file input { min-height: 0; padding: 10px; font-size: 15px; }
+.demo-text { padding: 4px 0; border: 0; background: none; font-size: 16px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; }
+.demo-text:hover { text-decoration-thickness: 3px; }
+.demo-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 24px; font-size: 16px; line-height: 1.4; }
+.demo dt { color: var(--ink-2); }
+.demo-facts dt { font-size: 14px; }
+.demo-facts dd { font-weight: 600; overflow-wrap: anywhere; }
+.demo-facts em { font-style: normal; color: var(--error); }
+.demo-lines { border-bottom: 1px solid var(--line); }
+.demo-lines > li { display: grid; gap: 6px; padding: 16px 0; border-top: 1px solid var(--line); }
+.demo-source { font-size: 15px; line-height: 1.4; color: var(--ink-2); overflow-wrap: anywhere; }
+.demo-line { display: grid; grid-template-columns: minmax(0, 1fr) 84px 104px; gap: 12px; align-items: center; }
+.demo-line select, .demo-line input { min-height: 44px; padding: 8px 10px; font-size: 16px; }
+.demo-price { text-align: right; font-weight: 600; white-space: nowrap; }
+.demo-check { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; margin-top: 4px; padding: 10px 14px; border: 1.5px solid var(--error); border-radius: 6px; font-size: 16px; line-height: 1.4; }
+.demo-check p { flex: 1 1 260px; color: var(--error); }
+.demo-check div { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.demo-empty { padding: 28px 0; border-block: 1px solid var(--line); }
+.demo-total { display: grid; gap: 6px; font-size: 16px; }
+.demo-total div { display: flex; justify-content: space-between; gap: 16px; }
+.demo-total dd { white-space: nowrap; }
+.demo-total .sum { padding-top: 8px; font-size: 21px; font-weight: 700; }
+.demo-total .sum dt { color: inherit; }
+.demo .button:disabled { opacity: 1; background: #e4e9ed; color: var(--ink-2); cursor: default; }
+.demo-letter { font-size: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
 /* Textes longs */
 .prose { max-width: 680px; padding: 0 var(--gutter); margin: 0 auto clamp(64px, 8vw, 120px); font-size: 18px; line-height: 1.65; }
 .prose-head { max-width: 680px; margin: 0 auto; padding: clamp(40px, 6vw, 88px) var(--gutter) clamp(32px, 4vw, 48px); display: grid; gap: 20px; }
@@ -260,6 +305,10 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--field); out
 }
 
 @media (max-width: 760px) {
+  .demo-grid { grid-template: 'mail' 'quote' 'reply' / minmax(0, 1fr); }
+  .demo-facts { grid-template-columns: minmax(0, 1fr); }
+  .demo-line { grid-template-columns: 84px minmax(0, 1fr); }
+  .demo-line select { grid-column: 1 / -1; }
   .bar span { display: none; }
   .split, .row, .contact, .facts, .facts.two { grid-template-columns: minmax(0, 1fr); }
   .footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
