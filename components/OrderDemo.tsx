@@ -98,7 +98,7 @@ export default function OrderDemo() {
 
       <div className="demo-grid">
         <section className="sheet demo-mail" aria-labelledby="demo-mail">
-          <h2 id="demo-mail">Le mail reçu</h2>
+          <h3 id="demo-mail">Le mail reçu</h3>
           <label>
             Texte du mail, modifiable
             <textarea
@@ -126,7 +126,7 @@ export default function OrderDemo() {
 
         <section className="sheet demo-quote" aria-labelledby="demo-quote">
           <div className="heading">
-            <h2 id="demo-quote">Le devis à valider</h2>
+            <h3 id="demo-quote">Le devis à valider</h3>
             <p className="soft" role="status">{summary(lines)}</p>
           </div>
 
@@ -206,7 +206,7 @@ export default function OrderDemo() {
 
         <section className="sheet demo-reply" aria-labelledby="demo-reply">
           <div className="heading">
-            <h2 id="demo-reply">La réponse préparée</h2>
+            <h3 id="demo-reply">La réponse préparée</h3>
             <button type="button" className="demo-text" onClick={copy}>{copied ? 'Texte copié' : 'Copier le texte'}</button>
           </div>
           <p className="demo-letter">{reply}</p>

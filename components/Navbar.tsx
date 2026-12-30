@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import Mark from './Mark'
 
 const LINKS = [
+  { label: 'Sur mesure', href: '/sur-mesure' },
   { label: 'Produits', href: '/products' },
   { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
@@ -12,7 +13,7 @@ const LINKS = [
 
 export default function Navbar() {
   const pathname = usePathname()
-  const onField = pathname === '/' || pathname === '/contact' || pathname.startsWith('/demo')
+  const onField = pathname === '/' || pathname === '/contact' || pathname === '/sur-mesure'
 
   return (
     <header className={onField ? 'header on-field' : 'header'}>

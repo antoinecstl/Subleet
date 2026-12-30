@@ -4,7 +4,8 @@ import Link from 'next/link'
 import Closing from '@/components/Closing'
 import Mark from '@/components/Mark'
 import { BLOG_POSTS } from '@/lib/blog-posts'
-import { PRODUCTS } from '@/lib/products'
+import demo from '@/public/assets/sur-mesure/demo.webp'
+import demoMobile from '@/public/assets/sur-mesure/demo-mobile.webp'
 import overview from '@/public/assets/fi-hub/apercu-synthese.webp'
 import overviewMobile from '@/public/assets/fi-hub/apercu-synthese-mobile.webp'
 
@@ -12,6 +13,14 @@ export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 const OVERVIEW_ALT =
   'Vue d’ensemble de Fi-Hub : patrimoine total, performance de l’année hors apports, évolution sur un an et répartition par compte.'
+
+const DEMO_ALT =
+  'Démo de Subleet : un mail de commande à gauche, à droite le devis préparé, avec les lignes à vérifier signalées.'
+
+const BARS = [
+  { href: '/sur-mesure', name: 'Sur mesure', text: 'Un outil fait pour votre équipe' },
+  { href: '#logiciels', name: 'Nos logiciels', text: 'Fi-Hub et HubAgent' },
+]
 
 const ACTORS = { client: 'Patient', agent: 'Agent', team: 'Équipe' } as const
 
@@ -43,28 +52,60 @@ export default function Home() {
   return (
     <>
       <section className="hero field">
-        <h1>Subleet conçoit et édite des logiciels.</h1>
+        <h1>Des outils pour ne plus tout recopier.</h1>
         <div className="mark">
           <Mark bars={false} className="ring" />
-          {PRODUCTS.map((product, index) => (
-            <a key={product.id} href={`#${product.id}`} className={`bar bar-${index + 1}`}>
-              <strong>{product.name}</strong>
-              <span>{product.tagline}</span>
-            </a>
+          {BARS.map((bar, index) => (
+            <Link key={bar.href} href={bar.href} className={`bar bar-${index + 1}`}>
+              <strong>{bar.name}</strong>
+              <span>{bar.text}</span>
+            </Link>
           ))}
         </div>
         <div className="hero-text">
           <p className="lead">
-            Deux produits en ligne, et du développement sur mesure pour les
-            entreprises qui ont besoin d’un outil bien à elles.
+            Commandes, devis, dossiers reçus par mail&nbsp;: Subleet développe l’outil
+            qui prépare le travail. Votre équipe relit et valide.
           </p>
-          <Link href="/contact" className="button">Parler de votre projet</Link>
+          <Link href="/sur-mesure#demo" className="button">Essayer la démo</Link>
         </div>
       </section>
 
-      <section id="fi-hub" className="band">
+      <section className="band">
         <div className="split">
-          <h2>Fi-Hub réunit vos PEA, CTO, livrets et assurances-vie.</h2>
+          <h2>Le bon de commande arrive par mail. Le devis est prêt à relire.</h2>
+          <div className="stack">
+            <p className="lead">
+              L’outil lit le mail ou le fichier Excel, retrouve les articles, calcule le
+              devis et signale les doutes. Essayez avec votre propre texte.
+            </p>
+            <div className="actions">
+              <Link href="/sur-mesure#demo" className="button">Essayer la démo</Link>
+              <Link href="/contact?subject=product" className="link">Parler de votre besoin</Link>
+            </div>
+          </div>
+        </div>
+        <figure className="shot">
+          <div className="panel">
+            <Image src={demo} alt={DEMO_ALT} className="only-large" sizes="(max-width: 1240px) 90vw, 1130px" />
+            <Image src={demoMobile} alt={DEMO_ALT} className="only-small" sizes="90vw" />
+          </div>
+          <figcaption className="note">Capture de la démo, avec un catalogue et un client fictifs.</figcaption>
+        </figure>
+        <ul className="rows">
+          {SERVICES.map(service => (
+            <li key={service.title} className="row">
+              <h3>{service.title}</h3>
+              <p className="soft">{service.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="logiciels" className="band ruled">
+        <h2>Nous éditons aussi nos propres logiciels.</h2>
+        <div id="fi-hub" className="split gap">
+          <h3 className="big">Fi-Hub réunit vos PEA, CTO, livrets et assurances-vie.</h3>
           <div className="stack">
             <p className="lead">
               L’application sépare ce que vous avez versé de ce que vos placements
@@ -87,7 +128,7 @@ export default function Home() {
 
       <section id="hubagent" className="band night">
         <div className="split">
-          <h2>HubAgent met des agents IA au travail dans vos opérations.</h2>
+          <h3 className="big">HubAgent met des agents IA au travail dans vos opérations.</h3>
           <div className="stack">
             <p className="lead">
               Rendez-vous, support, relances&nbsp;: l’agent comprend la demande, agit dans
@@ -115,22 +156,7 @@ export default function Home() {
       </section>
 
       <section className="band">
-        <div className="split">
-          <h2>Nous développons aussi pour vous.</h2>
-          <p className="lead soft">
-            Nous partons de votre façon de travailler, livrons une première version
-            fiable, puis l’élargissons si elle sert vraiment.
-          </p>
-        </div>
-        <ul className="rows">
-          {SERVICES.map(service => (
-            <li key={service.title} className="row">
-              <h3>{service.title}</h3>
-              <p className="soft">{service.text}</p>
-            </li>
-          ))}
-        </ul>
-        <div className="heading gap-wide">
+        <div className="heading">
           <h2>Sur le blog</h2>
           <Link href="/blog" className="link">Tous les articles</Link>
         </div>

@@ -10,7 +10,7 @@ export default function Footer() {
           <Mark />
           Subleet
         </Link>
-        <p>Édition de logiciels et développement sur mesure, en&nbsp;France.</p>
+        <p>Outils sur mesure et édition de logiciels, en&nbsp;France.</p>
       </div>
       <div>
         <h2>Produits</h2>
@@ -23,6 +23,7 @@ export default function Footer() {
       <div>
         <h2>Subleet</h2>
         <ul>
+          <li><Link href="/sur-mesure">Sur mesure</Link></li>
           <li><Link href="/blog">Blog</Link></li>
           <li><Link href="/contact">Contact</Link></li>
         </ul>

@@ -25,8 +25,8 @@ version no longer supports that command, prefer validating with
 - `lib/products.ts`: names, URLs and taglines of Fi-Hub and HubAgent.
 - `lib/contact-subjects.ts`: contact subjects, shared by the form and the API.
 - `lib/blog-posts.ts`: blog content/source data.
-- `lib/order-demo.ts`, `components/OrderDemo.tsx`: the `/demo/bon-de-commande` page
-  sent to prospects (noindex, not in the nav). It really parses the email text and
+- `lib/order-demo.ts`, `components/OrderDemo.tsx`: the demo on `/sur-mesure`
+  (`/demo` redirects to it). It really parses the email text and
   the .xlsx file, with rules, in the browser. Catalogue and customers are fictional.
 - `public/assets/`: static assets. `fi-hub/` holds real app screenshots (sample
   portfolio); refresh them from the Fi-Hub site when its UI changes.
@@ -41,7 +41,8 @@ version no longer supports that command, prefer validating with
 - Visual identity: one flat sky-blue field (`--field`), white, and ink. One
   typeface, Schibsted Grotesk. Tokens are the CSS variables in `:root`.
 - The Subleet mark (ring, disc, two bars; `components/Mark.tsx`) is the only
-  decorative motif. On the home page its two bars are the two products.
+  decorative motif. On the home page its two bars lead to custom work and to our
+  own products.
 - Avoid: cream backgrounds, serif italics, uppercase monospace labels, 01/02/03
   numbering, offset shadows, gradients, grain, scroll-reveal animations.
 - Show real product screenshots, never mock dashboards. Mark fictional examples

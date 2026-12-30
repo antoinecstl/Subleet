@@ -1,1 +1,1 @@
-Subleet : Fi-Hub, HubAgent et outils métier sur mesure.
+Subleet : outils sur mesure pour les PME, et éditeur de Fi-Hub et HubAgent.

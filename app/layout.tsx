@@ -7,9 +7,9 @@ import Footer from '@/components/Footer'
 const sans = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-sans', display: 'swap' })
 
 const SITE_URL = 'https://subleet.com'
-const TITLE = 'Subleet : logiciels, agents IA et outils métier'
+const TITLE = 'Subleet : outils sur mesure pour les PME'
 const DESCRIPTION =
-  'Subleet édite Fi-Hub, pour suivre son patrimoine, et HubAgent, des agents IA pour les opérations. Nous développons aussi des logiciels sur mesure.'
+  'Commandes, devis, dossiers reçus par mail : Subleet développe l’outil qui prépare le travail, votre équipe valide. Éditeur de Fi-Hub et HubAgent.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
